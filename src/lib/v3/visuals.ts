@@ -70,7 +70,8 @@ const P = {
   thermal: {src: asset('home-energy-audit-thermal.webp'), alt: 'Energy auditor checking a breaker panel with a thermal camera', illustrative: true},
   panel: {src: asset('breaker-panel-wall.webp'), alt: 'Open residential breaker panel set into a plain wall'},
   meters: {src: asset('meter-bank-brick.webp'), alt: 'Bank of electric meter sockets on a common brick wall'},
-  van: {src: asset('van-chicago-skyline.webp'), alt: 'Highlights Chicago service van in front of the Chicago skyline at dusk'},
+  van: {src: asset('van-highlights-side.webp'), alt: 'Highlights Chicago service van in its blue and green wrap, parked on a Chicago street'},
+  vanFront: {src: asset('van-highlights-front.webp'), alt: 'Highlights Chicago service van parked on a Chicago street outside a brick building'},
   techPanel: {src: asset('tech-panel-work.webp'), alt: 'Highlights Chicago electrician working in an open breaker panel', illustrative: true},
   techTesting: {src: asset('tech-panel-testing.webp'), alt: 'Highlights Chicago electrician testing a panel with a multimeter', illustrative: true},
   generator: {src: asset('standby-generator.webp'), alt: 'Air-cooled standby generator beside a brick wall'},
@@ -79,7 +80,7 @@ const P = {
 } satisfies Record<string, Photo>
 
 /** Shared photos used by the global blocks on every page. */
-export const SHARED_PHOTOS = {van: P.van, techPanel: P.techPanel, techTesting: P.techTesting}
+export const SHARED_PHOTOS = {van: P.van, vanFront: P.vanFront, techPanel: P.techPanel, techTesting: P.techTesting}
 
 type PageVisuals = {
   hero?: Photo
@@ -319,8 +320,8 @@ export function visualsFor(page: V2Page, area: V2Area): ResolvedVisuals {
     hero, ...crew, ...(own.jobs || []), ...(own.equipment || []), own.assessment, own.diagnose, own.orphan, own.reasons,
     own.category, own.drivers, own.handover, own.serviceGuide, ...gallery.slice(0, 5), ...library,
     ...(page.otherServices?.items || []).slice(0, 4).map(relatedCardPhoto),
-    // The shared blocks' photos: the van (credentials, closing call to action) and the FAQ photo.
-    SHARED_PHOTOS.van, SHARED_PHOTOS.techTesting,
+    // The shared blocks' photos: the vans (credentials, closing call to action) and the FAQ photo.
+    SHARED_PHOTOS.van, SHARED_PHOTOS.vanFront, SHARED_PHOTOS.techTesting,
   ].flatMap((photo) => (photo ? [pictureKey(photo.src)] : [])))
   // A hole (undefined) only when the page already shows every stand-in: the tile keeps its icon.
   const equipment = (page.equipment?.items || []).map((item, index) => own.equipment?.[index] || standInFor(item.name, item.description, shown)) as Photo[]
