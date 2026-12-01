@@ -22,7 +22,7 @@ export function CredentialsBlock({ctx}: {ctx: BlockContext}) {
         {settings.trustLede && <p className="ds-lede ds-head-lede">{settings.trustLede}</p>}
       </div>
       <div className="ds-cred">
-        <PhotoFrame photo={SHARED_PHOTOS.van} pill={false} className="ds-cred-photo">
+        <PhotoFrame photo={SHARED_PHOTOS.vanFront} pill={false} className="ds-cred-photo">
           {settings.address?.street && <span className="ds-address-chip"><Icon name="mapPin" size={16} />{settings.address.street}</span>}
         </PhotoFrame>
         <div className="ds-cred-stats">

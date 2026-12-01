@@ -982,7 +982,7 @@
   .ds-faq-a { padding: 0 18px 22px 60px; }
   .ds-faq-rail .ds-h2 { font-size: 32px; line-height: 38px; }
 
-  .ds-closing-bg { height: 640px; }
+  .ds-closing-bg { height: 640px; object-position: 38% 30%; }
   .ds-closing-scrim { background: linear-gradient(180deg, #15202ad1 0, #15202ae6 400px, var(--c-navy) 640px); }
   .ds-proof-strip { grid-template-columns: 1fr; }
   .ds-proof-strip li { border-left: 0 !important; border-top: 1px solid var(--c-navy-line); }
